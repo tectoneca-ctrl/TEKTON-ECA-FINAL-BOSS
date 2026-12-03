@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useStore } from '../store'
 import { ROLES } from '../roles'
 import { notifications, projectMetrics } from '../metrics'
-import { Avatar, Ic } from '../ui'
+import { Ic } from '../ui'
 import { Empty } from '../ux'
 import { UserAvatar } from '../UserAvatar'
 

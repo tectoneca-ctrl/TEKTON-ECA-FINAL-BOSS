@@ -89,7 +89,7 @@ The following end-to-end rules are still requirements to implement and verify; t
 - Physical progress is currently an average of progress records; it is not a weighted, approval-controlled milestone calculation, and it is independent of checklist readiness.
 - A generic document upload is not automatically matched to the corresponding site-checklist item; the Document Officer must maintain the checklist record separately.
 - Finance has billing, payments, expenses, and payroll screens, but does not currently have the Approvals menu. A finance review step and role-limited approval permissions must be added before the purchase flow above is usable end to end.
-- The frontend stores records in browser localStorage and files in browser IndexedDB. Different users/devices do not share live records; production use needs a backend, server-side role checks, shared file storage, and audit-safe transitions.
+- Demo mode (development only) stores records in browser localStorage and files in browser IndexedDB, so users and devices do not share records. Production mode uses the Supabase backend with server-side role checks and shared storage; see [SUPABASE-SETUP.md](SUPABASE-SETUP.md).
 
 Treat the steps above as the required product flow, and the list in this section as implementation work—not as claims that the demo already provides a production workflow.
 

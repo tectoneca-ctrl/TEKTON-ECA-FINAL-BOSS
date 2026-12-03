@@ -1,33 +1,42 @@
 # Tekton ECA
-`npm install && npm run dev`
 
-## Demo mode (development only)
-Demo accounts and sample data live in `src/demo/` and are excluded from production builds. They exist only for local development with `VITE_BACKEND_MODE=demo` (or no mode set) under `npm run dev`. Production builds always use Supabase auth and server-side permissions; see the setup guide below.
-Demo mode stores data in browser storage. Reset it from Admin. Cloud data has no demo-reset action.
+Project, site, finance, and workforce management app for Tekton ECA Construction Corporation.
 
-## Project flow
-See [Project Workflow: Setup to Closeout](docs/PROJECT-FLOW.md) for the role-by-role process, document stages, finance approvals, dashboard responsibilities, and current implementation gaps.
-- Project selector (Overview header) filters every dashboard; Client, Foreman and Site Supervisor are locked to the project the admin assigns in Users & Roles.
-- Project page: `#project/P-001` with Summary, Budget, Billing, Documents, Tasks, Crew tabs (tabs depend on role).
-- All dashboard numbers come from module records (`src/metrics.ts`). Charts marked "sample" are still mock.
-- Approvals, leaves, payroll, deliveries, tasks, invoices and attendance actions write back to the modules and the audit log.
-
-## Backend-ready
-- `docs/BACKEND.md` is the contract (resources, relationships, derived values, workflows, access matrix, endpoints) generated from `src/modules.ts`.
-- Stable project codes (P-001...), project/employee fields are dropdowns, deleting a project that is in use is blocked.
-- Purchases, transfers and cash advances raise linked approvals; attendance has Pending/Approved with lock; payroll is generated from approved attendance; budget actuals are computed.
-
-## UX states
-Splash screen, button spinner/pending (`Btn`, `useAction`), skeleton loaders on page change, upload progress bars with retry, toasts (`useToast`), empty states (`Empty`), error state with retry (`PageBoundary`, `ErrorState`) and success state (`SuccessState`) live in `src/ux.tsx`. Network delay is simulated (Settings â†’ Data); with a real backend, `useAction().run` awaits the actual request and its failures show an error toast with Retry.
-
-## Brand
-`src/Logo.tsx` (`Logo`, `LogoMark`) is the Tekton ECA mark re-drawn as SVG: sun behind three towers + wordmark. `dark` variant for the app UI, `light` for white backgrounds. Static files: `public/favicon.svg`, `public/logo-mark.svg`, `public/logo-light.svg` (use for print/quotations).
-
-
-## Frontend deployment
 Live frontend: https://tekton-eca-final-boss.pages.dev
 
-See [Cloudflare Pages deployment](docs/DEPLOYMENT.md) for Direct Upload commands and the current backend status. GitHub pushes do not automatically publish this site.
+## Quick start
 
-## Supabase backend
-The backend code is ready for configuration. See [Supabase setup and activation](docs/SUPABASE-SETUP.md). Cloud mode uses real Auth, project permissions, shared records, private files and transactional approvals. The live website remains the previously uploaded demo until a Supabase project is configured and a new build is deployed.
+```powershell
+npm ci
+npm run dev
+```
+
+This starts the app in demo mode with browser-only data. Production uses Supabase; see [Local development](docs/OVERVIEW.md#local-development).
+
+## Documentation
+
+Start with [docs/OVERVIEW.md](docs/OVERVIEW.md). It explains the architecture, setup, commands, known issues, and reading order.
+
+| Doc | Contents |
+| --- | --- |
+| [OVERVIEW.md](docs/OVERVIEW.md) | System architecture, local setup, environment variables, commands, operations, known issues |
+| [PROJECT-FLOW.md](docs/PROJECT-FLOW.md) | Business workflow from setup to closeout, roles, approvals, dashboards |
+| [SUPABASE-SETUP.md](docs/SUPABASE-SETUP.md) | Creating the Supabase project, migrations, first Admin, checks |
+| [BACKEND.md](docs/BACKEND.md) | Data model reference, derived values, access matrix |
+| [DEPLOYMENT.md](docs/DEPLOYMENT.md) | Building and uploading the frontend to Cloudflare Pages |
+
+## Features
+
+- **Project selector** (Overview header) filters every dashboard. Client, Foreman, and Site Supervisor see only the project assigned to them in Users & Roles.
+- **Project page** (`#project/P-001`) has Summary, Budget, Billing, Documents, Tasks, and Crew tabs. Tabs depend on role.
+- **Dashboard numbers** are computed from module records in [src/metrics.ts](src/metrics.ts).
+- **Approvals, leaves, payroll, deliveries, tasks, invoices, and attendance** write back to their modules and the audit log.
+- **Command palette** opens with Ctrl+K.
+
+## UX
+
+Splash screen, button pending states, skeleton loaders on page change, upload progress with retry, toasts, empty states, and error states with retry live in [src/ux.tsx](src/ux.tsx).
+
+## Brand
+
+[src/Logo.tsx](src/Logo.tsx) draws the Tekton ECA mark as SVG (`Logo` and `LogoMark`). Use the `dark` variant for the app UI and `light` for white backgrounds. The favicon is [public/favicon.svg](public/favicon.svg).

@@ -2,9 +2,9 @@
 
 ## Current status
 
-The backend implementation is in this repository. The hosted Supabase project has not been created or connected yet. The existing Cloudflare Pages website remains the previously deployed demo until a configured build is explicitly uploaded.
+The backend implementation is in this repository. A hosted Supabase project (`main` branch, production) is active and receiving traffic. The Cloudflare Pages site serves whichever build was last uploaded; a new build only goes live after an explicit upload (see [DEPLOYMENT.md](DEPLOYMENT.md)).
 
-Use the actual working folder: C:\Users\adria\Downloads\tekton-eca (12).
+Use the working folder: `C:\Users\adria\Downloads\ECATECTON`.
 
 The existing visual design is retained. The app supports two separate modes:
 

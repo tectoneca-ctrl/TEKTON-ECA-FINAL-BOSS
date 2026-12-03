@@ -1,6 +1,6 @@
 # Implementation status
 
-The Supabase implementation and activation steps are documented in [SUPABASE-SETUP.md](SUPABASE-SETUP.md). This older contract describes planned endpoints; the implemented adapter uses PostgreSQL RPCs and one Edge Function instead. Hosted Auth and Storage smoke tests remain pending until a Supabase project is connected.
+This file is the data model and access reference. The REST paths in the Resources and Suggested endpoints sections are a planned shape, not what the app calls. The implemented backend uses PostgreSQL RPC functions and one Edge Function; see [OVERVIEW.md](OVERVIEW.md#architecture) and [SUPABASE-SETUP.md](SUPABASE-SETUP.md).
 
 # Tekton ECA: backend contract
 

@@ -1,22 +1,27 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { ROLES } from './roles'
 import { NAV, READ_ONLY, MODULES, GROUPS, can, titleOf } from './modules'
 import { StoreProvider, useStore } from './store'
-import { Overview } from './pages/Overview'
-import { ModulePage } from './pages/ModulePage'
-import { DocumentsPage } from './pages/DocumentsPage'
-import { ProjectPage } from './pages/ProjectPage'
-import { SiteDocsPage } from './pages/SiteDocs'
-import { FinanceView } from './pages/FinanceView'
-import { UsersPage, AuditPage, ReportsPage, SettingsPage } from './pages/Admin'
-import { Avatar, Ic } from './ui'
+import { Ic } from './ui'
 import { Logo, LogoMark } from './Logo'
 import { UserAvatar } from './UserAvatar'
 import { Login } from './pages/Login'
 import { ToastProvider, Splash, PageSkeleton, PageBoundary, getLatency } from './ux'
 import { NotifBell, AvatarMenu } from './pages/TopBar'
-import { ProfilePage } from './pages/Profile'
 import { Palette } from './pages/Palette'
+
+// Pages load on demand so the first screen does not download every page.
+const Overview = lazy(() => import('./pages/Overview').then(m => ({ default: m.Overview })))
+const ModulePage = lazy(() => import('./pages/ModulePage').then(m => ({ default: m.ModulePage })))
+const DocumentsPage = lazy(() => import('./pages/DocumentsPage').then(m => ({ default: m.DocumentsPage })))
+const ProjectPage = lazy(() => import('./pages/ProjectPage').then(m => ({ default: m.ProjectPage })))
+const SiteDocsPage = lazy(() => import('./pages/SiteDocs').then(m => ({ default: m.SiteDocsPage })))
+const FinanceView = lazy(() => import('./pages/FinanceView').then(m => ({ default: m.FinanceView })))
+const UsersPage = lazy(() => import('./pages/Admin').then(m => ({ default: m.UsersPage })))
+const AuditPage = lazy(() => import('./pages/Admin').then(m => ({ default: m.AuditPage })))
+const ReportsPage = lazy(() => import('./pages/Admin').then(m => ({ default: m.ReportsPage })))
+const SettingsPage = lazy(() => import('./pages/Admin').then(m => ({ default: m.SettingsPage })))
+const ProfilePage = lazy(() => import('./pages/Profile').then(m => ({ default: m.ProfilePage })))
 
 const useHash = () => {
   const read = () => location.hash.slice(1) || 'overview'
@@ -131,7 +136,7 @@ function Shell() {
           <span className="spacer" /><span className="pill">● {clock}</span>
           <NotifBell /><AvatarMenu />
         </header>
-        <main>{loading ? <PageSkeleton /> : <PageBoundary resetKey={page}>{view}</PageBoundary>}</main>
+        <main>{loading ? <PageSkeleton /> : <PageBoundary resetKey={page}><Suspense fallback={<PageSkeleton />}>{view}</Suspense></PageBoundary>}</main>
       </div>
       {pal && <Palette onClose={() => setPal(false)} />}
     </div>

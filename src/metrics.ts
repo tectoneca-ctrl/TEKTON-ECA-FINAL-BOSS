@@ -45,7 +45,7 @@ export interface PM {
 /** Every number on every dashboard is derived from the module records, keyed by project code (P-001...). */
 export function projectMetrics(d: D): PM[] {
   const by = (k: string, code: string) => (d[k] ?? []).filter(r => r.project === code)
-  return (d.projects ?? []).map((p, i) => {
+  return (d.projects ?? []).map(p => {
     const code = p.code
     const exp = by('expenses', code), pur = by('purchases', code), bil = by('billing', code), pay = by('payments', code)
     const prog = by('progress', code), tk = by('tasks', code), att = by('attendance', code), doc = by('documents', code)

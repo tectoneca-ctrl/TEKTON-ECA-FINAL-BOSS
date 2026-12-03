@@ -21,7 +21,7 @@ The existing `tectonv10` Pages project is separate from this deployment.
 
 ## Publish an update
 
-Run these commands from the intended project folder (currently `C:\Users\adria\Downloads\tekton-eca (12)`). Wrangler must be installed and logged into the Cloudflare account that owns the Pages project. Use `wrangler login` if authentication is needed; keep credentials out of this repository.
+Run these commands from the project folder (`C:\Users\adria\Downloads\ECATECTON`). Wrangler must be installed and logged into the Cloudflare account that owns the Pages project. Use `wrangler login` if authentication is needed; keep credentials out of this repository.
 
 ```powershell
 npm ci
@@ -52,6 +52,6 @@ A Direct Upload Pages project cannot be converted into a built-in Git integratio
 
 ## Current backend status
 
-The existing live deployment is still the browser-storage demo. Supabase support is implemented in source but has not yet been activated on a hosted project. Follow [Supabase setup](SUPABASE-SETUP.md) for migrations, Auth settings, the first Admin, public build variables and hosted checks. Local browser data is not imported automatically.
+The hosted Supabase project is active. Before each upload, confirm that `.env.local` points to the production project and that `VITE_BACKEND_MODE=supabase`. Follow [Supabase setup](SUPABASE-SETUP.md) for migrations, Auth settings, the first Admin, public build variables and hosted checks. Local browser data is not imported automatically.
 
 References: [Build settings](https://developers.cloudflare.com/pages/configuration/build-configuration/), [Git integration](https://developers.cloudflare.com/pages/get-started/git-integration/), [Direct Upload](https://developers.cloudflare.com/pages/get-started/direct-upload/).
