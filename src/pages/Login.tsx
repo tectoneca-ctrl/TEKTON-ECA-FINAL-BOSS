@@ -1,6 +1,7 @@
 import { isCloud } from '../backend/client'
 import { FormEvent, type KeyboardEvent, useEffect, useState } from 'react'
-import { DEMO_USERS, useStore } from '../store'
+import { useStore } from '../store'
+import { DEMO_USERS } from '../demo/users'
 import { ROLES } from '../roles'
 import { Ic, PasswordInput } from '../ui'
 import { Logo } from '../Logo'

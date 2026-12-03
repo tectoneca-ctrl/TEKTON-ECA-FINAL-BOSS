@@ -1,22 +1,9 @@
 # Tekton ECA
 `npm install && npm run dev`
 
-## Demo accounts (email / password)
-| Role | Email | Password |
-|---|---|---|
-| Admin | admin@tekton.ph | Admin@2026 |
-| Assistant Manager | assistant@tekton.ph | Assist@2026 |
-| Site Supervisor | supervisor@tekton.ph | Site@2026 |
-| Foreman | foreman@tekton.ph | Foreman@2026 |
-| Client | client@tekton.ph | Client@2026 |
-| Documents | documents@tekton.ph | Docs@2026 |
-| Budget Officer | budget@tekton.ph | Budget@2026 |
-| Asset Officer | asset@tekton.ph | Asset@2026 |
-| HR | hr@tekton.ph | People@2026 |
-| Finance | finance@tekton.ph | Finance@2026 |
-
-In demo mode, accounts and records use browser storage. Supabase mode uses real authentication and server-side permissions; see the setup guide below.
-Reset browser demo data from Settings. Cloud data has no demo-reset action.
+## Demo mode (development only)
+Demo accounts and sample data live in `src/demo/` and are excluded from production builds. They exist only for local development with `VITE_BACKEND_MODE=demo` (or no mode set) under `npm run dev`. Production builds always use Supabase auth and server-side permissions; see the setup guide below.
+Demo mode stores data in browser storage. Reset it from Admin. Cloud data has no demo-reset action.
 
 ## Project flow
 See [Project Workflow: Setup to Closeout](docs/PROJECT-FLOW.md) for the role-by-role process, document stages, finance approvals, dashboard responsibilities, and current implementation gaps.
